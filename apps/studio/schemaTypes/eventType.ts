@@ -40,11 +40,13 @@ export const eventType = defineType({
   fields: [
     defineField({
       name: 'name',
+      title: 'Name',
       type: 'string',
       group: 'details',
     }),
     defineField({
       name: 'slug',
+      title: 'Slug',
       type: 'slug',
       options: {
         source: 'name',
@@ -55,6 +57,7 @@ export const eventType = defineType({
     }),
     defineField({
       name: 'eventType',
+      title: 'Event Type',
       type: 'string',
       options: {
         list: ['in-person', 'virtual'],
@@ -64,11 +67,13 @@ export const eventType = defineType({
     }),
     defineField({
       name: 'date',
+      title: 'Date',
       type: 'datetime',
       group: 'details',
     }),
     defineField({
       name: 'doorsOpen',
+      title: 'Doors Open',
       description: 'Number of minutes before the start time for admission',
       type: 'number',
       initialValue: 60,
@@ -76,6 +81,7 @@ export const eventType = defineType({
     }),
     defineField({
       name: 'venue',
+      title: 'Venue',
       type: 'reference',
       to: [{type: 'venue'}],
       readOnly: ({value, document}) => !value && document?.eventType === 'virtual',
@@ -91,23 +97,27 @@ export const eventType = defineType({
     }),
     defineField({
       name: 'headline',
+      title: 'Headline',
       type: 'reference',
       to: [{type: 'artist'}],
       group: 'details',
     }),
     defineField({
       name: 'image',
+      title: 'Image',
       type: 'image',
       group: 'editorial',
     }),
     defineField({
       name: 'details',
+      title: 'Details',
       type: 'array',
       of: [{type: 'block'}],
       group: 'editorial',
     }),
     defineField({
       name: 'tickets',
+      title: 'Tickets',
       type: 'url',
       group: 'details',
     }),

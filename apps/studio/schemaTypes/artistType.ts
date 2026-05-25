@@ -10,14 +10,17 @@ export const artistType = defineType({
   fields: [
     defineField({
       name: 'name',
+      title: 'Name',
       type: 'string',
     }),
     defineField({
       name: 'description',
+      title: 'Description',
       type: 'text',
     }),
     defineField({
       name: 'photo',
+      title: 'Photo',
       type: 'image',
     }),
   ],

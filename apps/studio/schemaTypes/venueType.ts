@@ -9,14 +9,17 @@ export const venueType = defineType({
   fields: [
     defineField({
       name: 'name',
+      title: 'Name',
       type: 'string',
     }),
     defineField({
       name: 'city',
+      title: 'City',
       type: 'string',
     }),
     defineField({
       name: 'country',
+      title: 'Country',
       type: 'string',
     }),
   ],
