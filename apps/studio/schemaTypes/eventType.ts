@@ -4,10 +4,15 @@ export const eventType = defineType({
   name: 'event',
   title: 'Event',
   type: 'document',
+  groups: [
+    {name: 'details', title: 'Details'},
+    {name: 'editorial', title: 'Editorial'},
+  ],
   fields: [
     defineField({
       name: 'name',
       type: 'string',
+      group: 'details',
     }),
     defineField({
       name: 'slug',
@@ -17,6 +22,7 @@ export const eventType = defineType({
       },
       validation: (rule) => rule.required().error(`Required to generate a page on the website`),
       hidden: ({document}) => !document?.name,
+      group: 'details',
     }),
     defineField({
       name: 'eventType',
@@ -25,16 +31,19 @@ export const eventType = defineType({
         list: ['in-person', 'virtual'],
         layout: 'radio',
       },
+      group: 'details',
     }),
     defineField({
       name: 'date',
       type: 'datetime',
+      group: 'details',
     }),
     defineField({
       name: 'doorsOpen',
       description: 'Number of minutes before the start time for admission',
       type: 'number',
       initialValue: 60,
+      group: 'details',
     }),
     defineField({
       name: 'venue',
@@ -49,24 +58,29 @@ export const eventType = defineType({
 
           return true
         }),
+      group: 'details',
     }),
     defineField({
       name: 'headline',
       type: 'reference',
       to: [{type: 'artist'}],
+      group: 'details',
     }),
     defineField({
       name: 'image',
       type: 'image',
+      group: 'editorial',
     }),
     defineField({
       name: 'details',
       type: 'array',
       of: [{type: 'block'}],
+      group: 'editorial',
     }),
     defineField({
       name: 'tickets',
       type: 'url',
+      group: 'details',
     }),
   ],
 })
