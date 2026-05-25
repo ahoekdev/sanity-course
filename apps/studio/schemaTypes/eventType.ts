@@ -31,6 +31,7 @@ export const eventType = defineType({
     defineField({
       name: 'doorsOpen',
       type: 'number',
+      initialValue: 60,
     }),
     defineField({
       name: 'venue',
