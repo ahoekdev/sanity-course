@@ -30,6 +30,7 @@ export const eventType = defineType({
     }),
     defineField({
       name: 'doorsOpen',
+      description: 'Number of minutes before the start time for admission',
       type: 'number',
       initialValue: 60,
     }),
